@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'">
+<title>πSymbol-Nexus | Documentation</title>
+<meta name="description" content="Matrix addition in C, run as WebAssembly and animated step by step. A CVANK project.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../../../theme.css">
+<script src="../../../nav.js" defer></script>
+</head>
+<body>
+<header class="site"><a class="brand" href="../../../">CVANK</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../../../#home">Home</a><a href="../../../#ai">AI</a><a href="../../../#computing">Computing</a><a href="../../../#science">Science</a><a href="../../../#research">Research</a><a href="../../../#experiments">Experiments</a><a href="../../../#products">Products</a><a href="../../../products/pisymbol-nexus/">πSymbol-Nexus</a><a href="../../../#about">About</a><a href="../../../#creator">The Creator</a><a href="../../../#contact">Contact</a><i class="ind" aria-hidden="true"></i></nav></header>
+<p class="sub"><strong>πSymbol-Nexus</strong><a href="../">Matrix Addition</a><a href="./">Documentation</a></p>
+<main><h1>Documentation</h1><p>PROJECT CREATED BY SHIVANK PANDEY AND SAKSHAM SHUKLA. Saksham: C programming for addition and multiplication. Shivank: all other work, and the other 18 operations entirely.</p>
+<section class="panel"><h2>The project</h2><div>I built πSymbol-Nexus to show how 20 matrix operations work, step by step.</div></section>
+<section class="panel"><h2>Architecture</h2><div><pre>HTML + CSS → app.js → engine.js → matrix.wasm (my C code)
+     ↑                                  ↓
+ animation  ←  result and step trace ←──┘</pre></div></section>
+<section class="panel"><h2>Development process</h2><div>I started with matrix addition, then moved to one shared engine for all operations.</div></section>
+<section class="panel"><h2>C</h2><div>My C code stores matrices as fixed arrays in row-major order, so element (i, j) is at i*cols + j. It uses static buffers, not malloc.</div></section>
+<section class="panel"><h2>WebAssembly and Emscripten</h2><div>I compile my C to WebAssembly with Emscripten by running build.sh. The browser runs it at near-native speed.</div></section>
+<section class="panel"><h2>JavaScript</h2><div>I copy inputs into WebAssembly memory, call run(), then read back the result and each step. JavaScript only displays them.</div></section>
+<section class="panel"><h2>HTML and CSS</h2><div>HTML gives me the inputs, controls and result grid. CSS handles the layout on phones and desktops and the highlight animations.</div></section>
+<section class="panel"><h2>Git and GitHub</h2><div>I use Git to record versions and GitHub to share the code and collaborate.</div></section>
+<section class="panel"><h2>Cloudflare Pages</h2><div>To deploy, I publish the static cvank folder on Cloudflare Pages. No server code is needed.</div></section>
+<section class="panel"><h2>Folders and dependencies</h2><div><pre>c/      matrix.c
+js/     app.js, engine.js
+wasm/   matrix.wasm
+tests/  native, engine and browser tests</pre>Building needs Emscripten; tests need gcc, Node and Playwright.</div></section>
+<section class="panel"><h2>Testing</h2><div><pre>sh build.sh
+gcc tests/test_matrix.c -lm -o /tmp/t && /tmp/t
+node tests/matrix.test.mjs
+python3 tests/browser.py</pre></div></section>
+<section class="panel"><h2>Privacy</h2><div>The calculations run in your browser. The page code does not send your matrices anywhere.</div></section>
+<section class="panel" id="op1"><h2>1. Addition</h2><p><b>Definition:</b> cij = aij + bij</p><p><b>Condition:</b> Same size</p><p><b>Algorithm:</b> Add matching elements</p><p><b>Example:</b> A = [[4,7],[2,6]], B = [[1,2],[3,4]] → [[5,9],[5,10]]</p><p><b>Complexity:</b> O(mn) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op2"><h2>2. Subtraction</h2><p><b>Definition:</b> cij = aij − bij</p><p><b>Condition:</b> Same size</p><p><b>Algorithm:</b> Subtract matching elements</p><p><b>Example:</b> A = [[4,7],[2,6]], B = [[1,2],[3,4]] → [[3,5],[-1,2]]</p><p><b>Complexity:</b> O(mn) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op3"><h2>3. Multiplication</h2><p><b>Definition:</b> cij = Σ aik bkj</p><p><b>Condition:</b> Columns of A = rows of B</p><p><b>Algorithm:</b> Row by column, keeping a running total</p><p><b>Example:</b> A = [[4,7],[2,6]], B = [[1,2],[3,4]] → [[25,36],[20,28]]</p><p><b>Complexity:</b> O(mnp) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op4"><h2>4. Scalar multiplication</h2><p><b>Definition:</b> cij = s·aij</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Multiply each element by s</p><p><b>Example:</b> A = [[4,7],[2,6]], s = 2 → [[8,14],[4,12]]</p><p><b>Complexity:</b> O(mn) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op5"><h2>5. Transpose</h2><p><b>Definition:</b> cji = aij</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Write each row as a column</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[4,2],[7,6]]</p><p><b>Complexity:</b> O(mn) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op6"><h2>6. Inverse</h2><p><b>Definition:</b> A·A⁻¹ = I</p><p><b>Condition:</b> Square, non-singular</p><p><b>Algorithm:</b> Gauss–Jordan elimination on [A | I]</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[0.6,-0.7],[-0.2,0.4]]</p><p><b>Complexity:</b> O(n³) time. <b>Limit:</b> Nearly singular matrices can lose accuracy.</p></section>
+<section class="panel" id="op7"><h2>7. Determinant</h2><p><b>Definition:</b> ± product of pivots</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Eliminate with partial pivoting; each swap flips the sign</p><p><b>Example:</b> A = [[4,7],[2,6]] → 10</p><p><b>Complexity:</b> O(n³) time. <b>Limit:</b> Rounding can affect ill-conditioned matrices.</p></section>
+<section class="panel" id="op8"><h2>8. Rank</h2><p><b>Definition:</b> number of pivots</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Eliminate and count pivots</p><p><b>Example:</b> A = [[4,7],[2,6]] → 2</p><p><b>Complexity:</b> O(mn·min(m,n)) time. <b>Limit:</b> Tiny pivots count as zero.</p></section>
+<section class="panel" id="op9"><h2>9. Identity matrix</h2><p><b>Definition:</b> 1 on the diagonal, else 0</p><p><b>Condition:</b> Size n×n</p><p><b>Algorithm:</b> Set the diagonal to 1</p><p><b>Example:</b> size 2×2 → [[1,0],[0,1]]</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op10"><h2>10. Zero matrix</h2><p><b>Definition:</b> every element 0</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Fill with zeros</p><p><b>Example:</b> size 2×2 → [[0,0],[0,0]]</p><p><b>Complexity:</b> O(mn) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op11"><h2>11. Diagonal matrix</h2><p><b>Definition:</b> dii = vi</p><p><b>Condition:</b> A one-row list of values</p><p><b>Algorithm:</b> Place values on the diagonal</p><p><b>Example:</b> [3, 5] → [[3,0],[0,5]]</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op12"><h2>12. Main diagonal sum</h2><p><b>Definition:</b> Σ aii</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Add a[i][i]</p><p><b>Example:</b> A = [[4,7],[2,6]] → 10</p><p><b>Complexity:</b> O(n) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op13"><h2>13. Secondary diagonal sum</h2><p><b>Definition:</b> Σ a[i][n−1−i]</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Add the anti-diagonal</p><p><b>Example:</b> A = [[4,7],[2,6]] → 9</p><p><b>Complexity:</b> O(n) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op14"><h2>14. Upper triangular</h2><p><b>Definition:</b> keep aij where j ≥ i</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Zero everything below the diagonal</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[4,7],[0,6]]</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op15"><h2>15. Lower triangular</h2><p><b>Definition:</b> keep aij where j ≤ i</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Zero everything above the diagonal</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[4,0],[2,6]]</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op16"><h2>16. Symmetric check</h2><p><b>Definition:</b> aij = aji</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Compare mirrored pairs</p><p><b>Example:</b> A = [[4,7],[2,6]] → 0</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Uses a small tolerance.</p></section>
+<section class="panel" id="op17"><h2>17. Skew-symmetric check</h2><p><b>Definition:</b> aij = −aji</p><p><b>Condition:</b> Square</p><p><b>Algorithm:</b> Compare each pair with its negative, diagonal included</p><p><b>Example:</b> A = [[4,7],[2,6]] → 0</p><p><b>Complexity:</b> O(n²) time. <b>Limit:</b> Uses a small tolerance.</p></section>
+<section class="panel" id="op18"><h2>18. Matrix power</h2><p><b>Definition:</b> Aᵏ = A·A…A</p><p><b>Condition:</b> Square, whole k from 0 to 10</p><p><b>Algorithm:</b> Start at I and multiply k times</p><p><b>Example:</b> A = [[4,7],[2,6]], s = 2 → [[30,70],[20,50]]</p><p><b>Complexity:</b> O(kn³) time. <b>Limit:</b> Large values can overflow.</p></section>
+<section class="panel" id="op19"><h2>19. Row echelon form</h2><p><b>Definition:</b> zeros below each pivot</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Gaussian elimination with partial pivoting</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[4,7],[0,2.5]]</p><p><b>Complexity:</b> O(mn·min(m,n)) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel" id="op20"><h2>20. Reduced row echelon form</h2><p><b>Definition:</b> pivots 1, only entry in column</p><p><b>Condition:</b> Any size</p><p><b>Algorithm:</b> Gauss–Jordan elimination</p><p><b>Example:</b> A = [[4,7],[2,6]] → [[1,0],[0,1]]</p><p><b>Complexity:</b> O(mn·min(m,n)) time. <b>Limit:</b> Up to 10×10, double precision.</p></section>
+<section class="panel"><h2>C source for every operation</h2><pre>/* Matrix engine. Every step stores a snapshot of the working matrix. */
+#define N 10
+#define CAP 200000
+#define F(x) __builtin_fabs(x)
+double A[N*N], B[N*N], W[2*N*N], trace[CAP], info[CAP/4*5/4], answer;
+static int R, C, steps, used;
+int rows(void){return R;} int cols(void){return C;}
+double *pa(void){return A;} double *pb(void){return B;} double *pt(void){return trace;}
+double *pi(void){return info;} double result(void){return answer;}
+/* info record: kind, i, j, k, value. kind 1 cell, 2 swap, 3 scale, 4 eliminate */
+static void rec(int kind,int i,int j,int k,double v){
+  if(used+R*C&gt;CAP || steps*5+5&gt;(int)(sizeof info/sizeof *info)) return;
+  double *p=info+steps*5; p[0]=kind;p[1]=i;p[2]=j;p[3]=k;p[4]=v;
+  for(int n=0;n&lt;R*C;n++) trace[used++]=W[n];
+  steps++;
+}
+static void shape(int r,int c){R=r;C=c;for(int n=0;n&lt;r*c;n++)W[n]=0;}
+static void set(int i,int j,int k,double v){W[i*C+j]=v;rec(1,i,j,k,v);}
+/* Gaussian elimination with partial pivoting over the first `lim` columns */
+static int reduce(int lim,int reduced,double *det){
+  double max=0; int rank=0;
+  for(int i=0;i&lt;R;i++)for(int j=0;j&lt;lim;j++) if(F(W[i*C+j])&gt;max) max=F(W[i*C+j]);
+  double tol=max*(R&gt;lim?R:lim)*1e-14;
+  for(int col=0;col&lt;lim &amp;&amp; rank&lt;R;col++){
+    int p=rank;
+    for(int i=rank+1;i&lt;R;i++) if(F(W[i*C+col])&gt;F(W[p*C+col])) p=i;
+    if(F(W[p*C+col])&lt;=tol){for(int i=rank;i&lt;R;i++)W[i*C+col]=0; continue;}
+    if(p!=rank){
+      for(int j=0;j&lt;C;j++){double t=W[p*C+j];W[p*C+j]=W[rank*C+j];W[rank*C+j]=t;}
+      if(det)*det=-*det;
+      rec(2,rank,col,p,0);
+    }
+    double v=W[rank*C+col];
+    if(det)*det*=v;
+    if(reduced){for(int j=0;j&lt;C;j++)W[rank*C+j]/=v; W[rank*C+col]=1; rec(3,rank,col,rank,v);}
+    for(int i=reduced?0:rank+1;i&lt;R;i++){
+      double f=W[i*C+col]/W[rank*C+col];
+      if(i==rank||f==0) continue;
+      for(int j=0;j&lt;C;j++)W[i*C+j]-=f*W[rank*C+j];
+      W[i*C+col]=0; rec(4,i,col,rank,f);
+    }
+    rank++;
+  }
+  return rank;
+}
+/* returns 0 ok, 1 bad dimensions, 2 singular, 3 non-finite, 4 bad input */
+int run(int op,int r,int c,int r2,int c2,double s){
+  steps=used=0; answer=0;
+  if(r&lt;1||r&gt;N||c&lt;1||c&gt;N) return 1;
+  int sq=op==6||op==7||(op&gt;=12&amp;&amp;op&lt;=18);
+  if(sq&amp;&amp;r!=c) return 1;
+  if((op==1||op==2)&amp;&amp;(r!=r2||c!=c2)) return 1;
+  if(op==3&amp;&amp;(c!=r2||c2&lt;1||c2&gt;N||r2&gt;N)) return 1;
+  if(op==11&amp;&amp;r!=1) return 1;
+  if(op!=9&amp;&amp;op!=10) for(int n=0;n&lt;r*c;n++) if(!__builtin_isfinite(A[n])) return 4;
+  if(op&lt;=3) for(int n=0;n&lt;r2*c2;n++) if(!__builtin_isfinite(B[n])) return 4;
+  if(!__builtin_isfinite(s)) return 4;
+  if(op==1||op==2||op==4){shape(r,c);for(int i=0;i&lt;r;i++)for(int j=0;j&lt;c;j++){int n=i*c+j;
+    set(i,j,0,op==1?A[n]+B[n]:op==2?A[n]-B[n]:s*A[n]);}}
+  else if(op==3){shape(r,c2);for(int i=0;i&lt;r;i++)for(int j=0;j&lt;c2;j++)for(int k=0;k&lt;c;k++)
+    set(i,j,k,W[i*c2+j]+A[i*c+k]*B[k*c2+j]);}
+  else if(op==5){shape(c,r);for(int i=0;i&lt;r;i++)for(int j=0;j&lt;c;j++)set(j,i,0,A[i*c+j]);}
+  else if(op==6){shape(r,2*r);for(int i=0;i&lt;r;i++){for(int j=0;j&lt;r;j++)W[i*C+j]=A[i*r+j];W[i*C+r+i]=1;}
+    rec(0,0,0,0,0);
+    if(reduce(r,1,0)&lt;r) return 2;
+    for(int n=0;n&lt;2*r*r;n++) if(!__builtin_isfinite(W[n])) return 3;
+    for(int i=0;i&lt;r;i++)for(int j=0;j&lt;r;j++)W[i*r+j]=W[i*2*r+r+j];
+    C=r; rec(0,0,0,0,0);}
+  else if(op==7||op==8||op==19||op==20){shape(r,c);for(int n=0;n&lt;r*c;n++)W[n]=A[n];
+    rec(0,0,0,0,0); double d=1; int k=reduce(c,op==20,op==7?&amp;d:0);
+    answer=op==7?(k&lt;r?0:d):k;}
+  else if(op&gt;=9&amp;&amp;op&lt;=11){int n=op==11?c:r,m=op==10?c:n;shape(n,m);rec(0,0,0,0,0);
+    for(int i=0;i&lt;n;i++)for(int j=0;j&lt;m;j++)if(op==10||i==j)set(i,j,0,op==9?1:op==10?0:A[i]);}
+  else if(op==12||op==13){shape(r,c);for(int n=0;n&lt;r*c;n++)W[n]=A[n];
+    for(int i=0;i&lt;r;i++){int j=op==12?i:r-1-i;answer+=A[i*c+j];rec(1,i,j,0,answer);}}
+  else if(op==14||op==15){shape(r,c);for(int i=0;i&lt;r;i++)for(int j=0;j&lt;c;j++)
+    set(i,j,0,(op==14?j&gt;=i:j&lt;=i)?A[i*c+j]:0);}
+  else if(op==16||op==17){shape(r,c);for(int n=0;n&lt;r*c;n++)W[n]=A[n];answer=1;
+    for(int i=0;i&lt;r&amp;&amp;answer;i++)for(int j=i;j&lt;c&amp;&amp;answer;j++){
+      double x=A[i*c+j],y=(op==16?1:-1)*A[j*c+i];
+      answer=F(x-y)&lt;=1e-9*(F(x)&gt;1?F(x):1); rec(1,i,j,0,answer);}}
+  else if(op==18){
+    int e=(int)s; if(s!=e||e&lt;0||e&gt;10) return 4;
+    double P[N*N],T[N*N]; shape(r,r);
+    for(int i=0;i&lt;r;i++)W[i*r+i]=1; rec(0,0,0,0,0);
+    for(int k=1;k&lt;=e;k++){for(int n=0;n&lt;r*r;n++)P[n]=W[n];
+      for(int i=0;i&lt;r;i++)for(int j=0;j&lt;r;j++){double v=0;for(int q=0;q&lt;r;q++)v+=P[i*r+q]*A[q*r+j];T[i*r+j]=v;}
+      for(int i=0;i&lt;r;i++)for(int j=0;j&lt;r;j++)set(i,j,k,T[i*r+j]);}}
+  else return 4;
+  for(int n=0;n&lt;R*C;n++) if(!__builtin_isfinite(W[n])) return 3;
+  if(!__builtin_isfinite(answer)) return 3;
+  if(!steps) rec(0,0,0,0,0);
+  return 0;
+}
+int count(void){return steps;}
+</pre></section></main>
+</body>
+</html>

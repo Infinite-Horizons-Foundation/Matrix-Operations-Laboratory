@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'">
+<title>πSymbol-Nexus | Matrix Operations Laboratory</title>
+<meta name="description" content="20 matrix operations in C, run as WebAssembly and animated step by step. A CVANK project.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../../theme.css">
+<script src="../../nav.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="site"><a class="brand" href="../../">CVANK</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"><a href="../../#home">Home</a><a href="../../#ai">AI</a><a href="../../#computing">Computing</a><a href="../../#science">Science</a><a href="../../#research">Research</a><a href="../../#experiments">Experiments</a><a href="../../#products">Products</a><a href="../../products/pisymbol-nexus/">πSymbol-Nexus</a><a href="../../#about">About</a><a href="../../#creator">The Creator</a><a href="../../#contact">Contact</a><i class="ind" aria-hidden="true"></i></nav></header>
+<p class="sub"><strong>πSymbol-Nexus</strong><a href="./">Laboratory</a><a href="docs/">Documentation</a></p>
+<main>
+<p>Pi Symbol – Nexus · A CVANK Project</p><h1>Matrix Operations Laboratory</h1>
+<p><strong>Created by Shivank Pandey &amp; Saksham Shukla.</strong></p>
+<div class="panel row"><label>Operation <select id="op"></select></label><label>A <select id="r"></select> × <select id="c" aria-label="A columns"></select></label><label id="bc">B columns <select id="c2"></select></label><label id="sl"><span>Scalar</span> <input id="s" value="2" inputmode="decimal" size="5"></label></div>
+<div class="row"><button type="button" id="random">Random</button><button type="button" id="example">Example</button><button type="button" id="clear">Clear</button><button type="button" id="execute" class="primary">Execute</button></div>
+<div class="pair"><div class="panel" id="pa"><h2>Matrix A</h2><div class="scroll"><div id="A" class="matrix"></div></div></div><div class="panel" id="pb"><h2>Matrix B</h2><div class="scroll"><div id="B" class="matrix"></div></div></div></div>
+<p id="status" role="status">Loading the engine…</p>
+<section id="view" class="panel" hidden><h2 id="stage"></h2><p id="equation"></p><div class="scroll"><div id="w" class="matrix"></div></div>
+<div class="row"><button type="button" id="back">Step back</button><button type="button" id="play">Play</button><button type="button" id="next">Step forward</button><button type="button" id="restart">Restart</button><label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="4">4×</option><option value="16">16×</option></select></label><button type="button" id="copy">Copy result</button><button type="button" id="txt">TXT</button><button type="button" id="csv">CSV</button></div></section>
+<section class="panel credits"><h2>PROJECT CREATED BY SHIVANK PANDEY &amp; SAKSHAM SHUKLA</h2><h3>Saksham Shukla</h3><p>C programming for Matrix Addition and Matrix Multiplication only.</p><h3>Shivank Pandey</h3><p>All other work on addition and multiplication. Sole developer of the other 18 operations.</p></section>
+</main>
+</body>
+</html>
